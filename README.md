@@ -11,6 +11,8 @@ fixed thirteen-tab shell, About and optional Dev composition once. Report-only
 startup bypasses native preparation; cleanup settles pending work before releasing
 borrowed resources. No child content or Earth website wrapper is imported.
 
+The [docs index](docs/README.md) lists the split-era guides in this repository.
+
 Public entry points include browser composition, route build configuration,
 exact App/legacy artifact verification and optional authoring. The actual native
 browser factory, checked scene producer and worker/update producer are still
