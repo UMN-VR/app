@@ -20,3 +20,4 @@ These pages belong to the Campus app after the repository split. Tour manuals no
 - [dev-contribution.md](dev-contribution.md) — the Campus observation view over shared Dev.
 - [tab-compatibility.md](tab-compatibility.md) — the thirteen tab IDs the extracted app keeps.
 - [scene-composition.md](scene-composition.md) — the Campus provenance owner used when scenes are composed. This page is specific to the app.
+- [review-2026-11-13.md](review-2026-11-13.md) — source review of the campus app, the qualification suite, and the foss-earth pins, 13 November 2026.
