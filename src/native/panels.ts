@@ -173,7 +173,7 @@ export function createCampusPanels(options: CampusPanelsOptions) {
     const time = keep(createDateTimePanel({ document, ui: publicUi, settings, refresh, panelStorage: storage, getPlace: place, now: view.Date.now }));
     const bug = keep(createBugReportPanel(options.diagnostics, { document, now: () => new view.Date(), downloads: browserReportDownloads(view.URL) }));
     const basePanels: CampusCompositionBindings["basePanels"] = { location, controls: controls.element, interface: interfacePanel.element,
-      settings: settingsPanel.element, overview: overview.element, map: map.element, renderer: renderer.element, sky: sky.element, time: time.element, "bug-report": bug.element };
+      settings: settingsPanel.element, map: overview.element, basemap: map.element, renderer: renderer.element, sky: sky.element, time: time.element, "bug-report": bug.element };
     const sceneContributions = (["appearance", "motion", "loading", "tiles", "saved"] as const).filter(section => section !== "saved")
       .map(section => ({ section, title: settings.getSectionTitle("scenes", section), ...parameterSection({ tab: "scenes", section }) }));
     return { basePanels, refresh, parameterSection, sections, sceneContributions,

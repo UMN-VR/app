@@ -447,7 +447,7 @@ export function createCampusNativeHostFactory(options: CampusNativeHostOptions):
             state: [published.describe(), `Campus map: ${live.status.mode}; image resources: ${JSON.stringify(cache.stats())}`] }), page: view, console: view.console });
         cleanups.push(() => diagnostics.destroy()); diagnostics.attachRuntime({ describe: () => `Campus ${live.status.mode}; ${renderer.mode}`,
           onDeviceLost: listener => lifecycle!.onDeviceLost(listener), onDeviceRestored: listener => lifecycle!.onDeviceRestored(listener) });
-        const campusTabs = ["location", "controls", "interface", "settings", "overview", "map", "renderer", "sky", "time", "scenes", "about", "bug-report", "panorama", "panorama-settings"] as const;
+        const campusTabs = ["location", "controls", "interface", "settings", "map", "basemap", "renderer", "sky", "time", "scenes", "about", "bug-report", "panorama", "panorama-settings"] as const;
         const hud = toolbar.createHudBar(hudContainer, { document, items: campusTabs.map(id => ({
           kind: "button" as const, id: `campus-${id}`, title: id, ariaLabel: `Open ${id}`, appearance: "chip" as const, text: id })) });
         cleanups.push(() => hud.destroy());
@@ -467,7 +467,7 @@ export function createCampusNativeHostFactory(options: CampusNativeHostOptions):
           layout: settings.get("interface.mapHud.layout") === "expanded" ? "expanded" : "compact",
           ui: { createExternalLinkIcon: ui.createExternalLinkIcon, attachMapDownloadSpeed: toolbar.attachMapDownloadSpeed,
             setMapSourceLabel: toolbar.setMapSourceLabel, attachTileStreamingActivity: toolbar.attachTileStreamingActivity },
-          activity: live, onProviderClick: () => launchers.map.click(), detail: { document, controller: panels.detail } });
+          activity: live, onProviderClick: () => launchers.basemap.click(), detail: { document, controller: panels.detail } });
         mapHud.update(live.status);
         cleanups.push(() => mapHud.destroy(), live.subscribeStatus(status => mapHud.update(status)),
           settings.watch("interface.mapHud.layout", value => mapHud.setLayout(value === "expanded" ? "expanded" : "compact")));

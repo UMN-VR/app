@@ -42,7 +42,7 @@ function harness(dev = false) {
     geometry: { observeWidth(_element, listener) { listener(1200); return () => {}; }, menuBottom: () => null },
     logSize: { getWidth: () => null, subscribe: () => () => {} },
     layoutPort: { publish: vi.fn(), clear: vi.fn() },
-    onBugReportShow: vi.fn(), launchers: { map: mapLauncher },
+    onBugReportShow: vi.fn(), launchers: { basemap: mapLauncher },
     dev: dev ? { id: "dev", title: "Dev", element: devElement, onOpenChange } : undefined,
   };
   let shell!: ReturnType<typeof createCampusShell>;
@@ -84,9 +84,9 @@ it("retains a startup tab action sent before React publishes the workspace handl
 
 it("applies queued startup toggles against consecutive committed workspaces", async () => {
   const h = harness();
-  await h.mount(shell => { shell.toggleTab("map"); shell.toggleTab("map"); });
-  expect(h.visibility.isVisible("map")).toBe(false);
-  expect(h.panels.map.isConnected).toBe(false);
+  await h.mount(shell => { shell.toggleTab("basemap"); shell.toggleTab("basemap"); });
+  expect(h.visibility.isVisible("basemap")).toBe(false);
+  expect(h.panels.basemap.isConnected).toBe(false);
 });
 
 it("continues startup actions after the shared workspace declines an unavailable tab", async () => {
@@ -99,28 +99,28 @@ it("continues startup actions after the shared workspace declines an unavailable
 it("uses the real panorama title/readiness and leaves through the existing viewer when its tab closes", async () => {
   const h = harness();
   await h.mount();
-  await act(() => { h.shell().openOrSelectTab("map"); });
+  await act(() => { h.shell().openOrSelectTab("basemap"); });
   await act(() => { h.setViewer({ title: "360: Northrop Mall", onScreen: false }); });
   expect(h.visibility.isVisible("panorama")).toBe(false);
   await act(() => { h.setViewer({ title: "360: Northrop Mall", onScreen: true }); });
   expect(h.visibility.isVisible("panorama")).toBe(true);
-  expect(h.visibility.isVisible("map")).toBe(false);
+  expect(h.visibility.isVisible("basemap")).toBe(false);
   expect(h.container.textContent).toContain("360: Northrop Mall");
   await act(() => { h.shell().toggleTab("panorama"); });
   expect(h.leave).toHaveBeenCalledOnce();
   expect(h.visibility.isVisible("panorama")).toBe(false);
-  expect(h.visibility.isVisible("map")).toBe(true);
+  expect(h.visibility.isVisible("basemap")).toBe(true);
 });
 
 it("keeps the flat map openable inside a panorama and hides the basemap settings", async () => {
   const h = harness();
   await h.mount();
   await act(() => { h.setViewer({ title: "360: Northrop Mall", onScreen: true }); });
+  await act(() => { h.shell().openOrSelectTab("basemap"); });
+  expect(h.visibility.isVisible("basemap")).toBe(false);
   await act(() => { h.shell().openOrSelectTab("map"); });
-  expect(h.visibility.isVisible("map")).toBe(false);
-  await act(() => { h.shell().openOrSelectTab("overview"); });
-  expect(h.visibility.isVisible("overview")).toBe(true);
-  expect(h.panels.overview.isConnected).toBe(true);
+  expect(h.visibility.isVisible("map")).toBe(true);
+  expect(h.panels.map.isConnected).toBe(true);
 });
 
 it("refreshes About and Bug report only from actual tab visibility", async () => {
@@ -146,11 +146,11 @@ it("connects shared native toolbar launchers to the same workspace and detaches 
   expect(h.mapLauncher.getAttribute("aria-label")).toBe("Open Basemap");
   expect(h.mapLauncher.getAttribute("aria-pressed")).toBe("false");
   await act(() => { h.mapLauncher.click(); });
-  expect(h.visibility.isVisible("map")).toBe(true);
+  expect(h.visibility.isVisible("basemap")).toBe(true);
   expect(h.mapLauncher.getAttribute("aria-pressed")).toBe("true");
   await act(() => { h.shell().dispose(); });
   h.mapLauncher.click();
-  expect(h.visibility.isVisible("map")).toBe(false);
+  expect(h.visibility.isVisible("basemap")).toBe(false);
   expect(h.listeners.size).toBe(0);
   expect(h.bindings.layoutPort.clear).toHaveBeenCalledOnce();
 });

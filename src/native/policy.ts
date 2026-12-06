@@ -11,10 +11,10 @@ const MIB = 1024 * 1024;
 /** Campus destination policy concerns displayed placements, never flight clearance. */
 export const CAMPUS_NATIVE_PARAMETERS: readonly ParameterSpec[] = [
   ["scene.overview.minimumPreparationRadius", "Overview preparation minimum radius", 200, 1, 1000000, "m", "scenes", "motion"],
-  ["map.loader.requests", "Elevation loader requests", DEFAULT_TERRAIN_LOADER_LIMITS.maxConcurrent, 1, 64, "count", "map", "loading"],
-  ["map.loader.cacheEntries", "Elevation loader cache entries", DEFAULT_TERRAIN_LOADER_LIMITS.cacheEntries, 1, 100000, "count", "map", "loading"],
-  ["map.loader.timeout", "Elevation request timeout", DEFAULT_TERRAIN_LOADER_LIMITS.timeoutMs, 1, 600000, "ms", "map", "loading"],
-  ["map.preparation.minimumQuality", "Destination elevation quality", 10, 0, 30, "none", "map", "loading"],
+  ["map.loader.requests", "Elevation loader requests", DEFAULT_TERRAIN_LOADER_LIMITS.maxConcurrent, 1, 64, "count", "basemap", "loading"],
+  ["map.loader.cacheEntries", "Elevation loader cache entries", DEFAULT_TERRAIN_LOADER_LIMITS.cacheEntries, 1, 100000, "count", "basemap", "loading"],
+  ["map.loader.timeout", "Elevation request timeout", DEFAULT_TERRAIN_LOADER_LIMITS.timeoutMs, 1, 600000, "ms", "basemap", "loading"],
+  ["map.preparation.minimumQuality", "Destination elevation quality", 10, 0, 30, "none", "basemap", "loading"],
   ["scene.panorama.savedGroupsShown", "Saved image groups shown", 60, 0, 100000, "count", "scenes", "saved"],
 ].map(([id, label, value, min, max, unit, tab, section]): ParameterSpec => ({
   id: String(id), label: String(label), kind: "number", unit: unit as "m" | "ms" | "count" | "none",

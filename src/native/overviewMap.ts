@@ -22,7 +22,7 @@ export const CAMPUS_OVERVIEW_PARAMETERS: readonly ParameterSpec[] = [
     ],
     default: OVERVIEW_PROVIDER_CHARTS,
     defaultReason: "The Map tab opens on aeronautical charts. The globe keeps its own basemap.",
-    home: { tab: "overview", section: "source", level: "main" },
+    home: { tab: "map", section: "source", level: "main" },
     appliesLive: true,
     source: "src/native/overviewMap.ts",
   },
